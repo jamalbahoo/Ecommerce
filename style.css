@@ -651,3 +651,67 @@ ul {
         grid-template-columns: 1fr;
     }
 }
+
+
+
+ /* Auth Container & Buttons Styling */
+        .auth-buttons {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .auth-buttons button {
+            font-size: 16px;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            border: 1px solid #2563eb;
+            background-color: #2563eb;
+            color: #ffffff;
+            transition: 0.2s ease;
+        }
+
+        .auth-buttons button:hover {
+            background-color: #1d4ed8;
+        }
+
+        .auth-buttons .btn-signup {
+            background-color: transparent;
+            color: #2563eb;
+        }
+
+        .auth-buttons .btn-signup:hover {
+            background-color: #2563eb;
+            color: #ffffff;
+        }
+
+        /* User Profile Badge */
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+
+        .user-icon {
+            font-size: 22px;
+            color: #2563eb;
+        }
+
+        .logout-btn {
+            background: none;
+            border: none;
+            color: #ef4444;
+            cursor: pointer;
+            font-size: 16px;
+            margin-left: 5px;
+        }
+
+        .logout-btn:hover {
+            text-decoration: underline;
+        }
+
+        .hidden {
+            display: none !important;
+        }

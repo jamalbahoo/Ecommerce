@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <title>Document</title>
 </head>
 <body>
@@ -14,13 +17,28 @@
             <a href="#" class="logo">
                 <i class="fa-solid fa-layer-group"></i> ModernSite
             </a>
-            
+
             <nav class="nav-links" id="navLinks">
-                <a href="index.html">Home</a>
+                <a href="#" class="active">Home</a>
                 <a href="about.html">About</a>
                 <a href="services.html">Services</a>
-                <a href="contact.html" class="active">Contact</a>
-              
+                <a href="contact.html">Contact</a>
+                <a href="./cart/cart.html">Cart</a>
+
+                <!-- Logged OUT State (Buttons) -->
+                <div class="auth-buttons" id="loggedOutView">
+                    <button class="btn-signup" onclick="window.location.href='signup.html'">Sign Up</button>
+                    <button onclick="window.location.href='signup.html'">Login</button>
+                </div>
+
+                <!-- Logged IN State (User Icon & Name) -->
+                <div class="user-profile hidden" id="loggedInView">
+                    <i class="fa-solid fa-circle-user user-icon"></i>
+                    <span id="navUsername">User</span>
+                    <button class="logout-btn" onclick="logout()" title="Logout">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </button>
+                </div>
             </nav>
 
             <div class="menu-toggle" id="menuToggle">
@@ -160,16 +178,7 @@
         </div>
     </footer>
 
-    <script>
-        const contactForm = document.getElementById('contactForm');
-        const formStatus = document.getElementById('formStatus');
-
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const name = document.getElementById('name').value.trim();
-            formStatus.textContent = `Shukriya ${name}! Aapka message receive ho gaya hai.`;
-            contactForm.reset();
-        });
-    </script>
+    <script src="app.js"></script>
+   
 </body>
 </html>

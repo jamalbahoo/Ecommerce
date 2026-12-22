@@ -13,69 +13,7 @@
     <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <style>
-        /* Auth Container & Buttons Styling */
-        .auth-buttons {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .auth-buttons button {
-            font-size: 16px;
-            padding: 8px 16px;
-            border-radius: 6px;
-            cursor: pointer;
-            border: 1px solid #2563eb;
-            background-color: #2563eb;
-            color: #ffffff;
-            transition: 0.2s ease;
-        }
-
-        .auth-buttons button:hover {
-            background-color: #1d4ed8;
-        }
-
-        .auth-buttons .btn-signup {
-            background-color: transparent;
-            color: #2563eb;
-        }
-
-        .auth-buttons .btn-signup:hover {
-            background-color: #2563eb;
-            color: #ffffff;
-        }
-
-        /* User Profile Badge */
-        .user-profile {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-weight: 500;
-        }
-
-        .user-icon {
-            font-size: 22px;
-            color: #2563eb;
-        }
-
-        .logout-btn {
-            background: none;
-            border: none;
-            color: #ef4444;
-            cursor: pointer;
-            font-size: 16px;
-            margin-left: 5px;
-        }
-
-        .logout-btn:hover {
-            text-decoration: underline;
-        }
-
-        .hidden {
-            display: none !important;
-        }
-    </style>
+    
 </head>
 
 <body>
@@ -261,70 +199,7 @@
         </div>
     </footer>
 
-    <!-- JavaScript for Mobile Navigation Toggle -->
-    <script>
-        const menuToggle = document.getElementById('menuToggle');
-        const navLinks = document.getElementById('navLinks');
-
-        menuToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-
-            const icon = menuToggle.querySelector('i');
-            if (navLinks.classList.contains('active')) {
-                icon.classList.remove('fa-bars');
-                icon.classList.add('fa-xmark');
-            } else {
-                icon.classList.remove('fa-xmark');
-                icon.classList.add('fa-bars');
-            }
-        });
-    </script>
-
-    <!-- Login Check & Auth Toggle Script -->
-    <script>
-        function checkAuthState() {
-            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
-            const username = localStorage.getItem('username') || 'User';
-
-            const loggedOutView = document.getElementById('loggedOutView');
-            const loggedInView = document.getElementById('loggedInView');
-            const navUsername = document.getElementById('navUsername');
-
-            if (isLoggedIn) {
-                loggedOutView.classList.add('hidden');
-                loggedInView.classList.remove('hidden');
-                navUsername.innerText = username;
-            } else {
-                loggedInView.classList.add('hidden');
-                loggedOutView.classList.remove('hidden');
-            }
-        }
-
-        function logout() {
-            localStorage.removeItem('isLoggedIn');
-            checkAuthState(); // State refresh
-            alert('Logged Out Successfully');
-        }
-
-        // Page load hone par check function run karein
-        window.addEventListener('DOMContentLoaded', checkAuthState);
-    </script>
-
-    <script>
-        let product1 = document.getElementById("product-1")
-        let product2 = document.getElementById("product-2")
-        let product3 = document.getElementById("product-3")
-        let product4 = document.getElementById("product-4")
-        let product5 = document.getElementById("product-5")
-        let product6 = document.getElementById("product-6")
-
-        product1.addEventListener('click', () => { window.location.href = "./cart/p1-detail.html" })
-        product2.addEventListener('click', () => { window.location.href = "./cart/p2-detail.html" })
-        product3.addEventListener('click', () => { window.location.href = "./cart/p3h-detail.html" })
-        product4.addEventListener('click', () => { window.location.href = "./cart/p4h-detail.html" })
-        product5.addEventListener('click', () => { window.location.href = "./cart/p5h-detail.html" })
-        product6.addEventListener('click', () => { window.location.href = "./cart/p6h-detail.html" })
-    </script>
+    
     <script src="./app.js"></script>
 </body>
 

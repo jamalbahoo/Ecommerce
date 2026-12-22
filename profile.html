@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile - ModernSite</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .profile-section {
+            padding: 60px 0;
+            min-height: calc(100vh - 220px);
+            background: #f8fafc;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .profile-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 28px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+        }
+
+        .profile-sidebar {
+            text-align: center;
+        }
+
+        .profile-avatar {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            background: #eff6ff;
+            color: #2563eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            margin: 0 auto 16px;
+            border: 3px solid #bfdbfe;
+        }
+
+        .profile-sidebar h2 {
+            font-size: 20px;
+            color: #0f172a;
+            margin-bottom: 4px;
+        }
+
+        .profile-sidebar .email-text {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 16px;
+            word-break: break-all;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #dcfce7;
+            color: #166534;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .sidebar-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .profile-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+            transition: background 0.2s ease;
+        }
+
+        .profile-btn-primary {
+            background: #2563eb;
+            color: #ffffff;
+        }
+
+        .profile-btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .profile-btn-outline {
+            background: #ffffff;
+            color: #0f172a;
+            border: 1px solid #cbd5e1;
+        }
+
+        .profile-btn-outline:hover {
+            background: #f1f5f9;
+        }
+
+        .profile-btn-danger {
+            background: #ef4444;
+            color: #ffffff;
+        }
+
+        .profile-btn-danger:hover {
+            background: #dc2626;
+        }
+
+        .profile-card h3 {
+            font-size: 20px;
+            color: #0f172a;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 16px;
+        }
+
+        .field-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .field-group label {
+            font-size: 14px;
+            font-weight: 500;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+
+        .field-group input {
+            padding: 11px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .field-group input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .stat-box strong {
+            display: block;
+            font-size: 22px;
+            color: #2563eb;
+            margin-bottom: 4px;
+        }
+
+        .stat-box span {
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .save-msg {
+            font-size: 14px;
+            color: #16a34a;
+            margin-left: 12px;
+            font-weight: 500;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 768px) {
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid,
+            .stats-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header / Navbar -->
+    <header class="header">
+        <div class="container navbar">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-layer-group"></i> ModernSite
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="contact.html">Contact</a>
+                <a href="./cart/cart.html">Cart</a>
+
+                <!-- Logged OUT State -->
+                <div class="auth-buttons" id="loggedOutView">
+                    <button class="btn-signup" onclick="window.location.href='signup.html'">Sign Up</button>
+                    <button onclick="window.location.href='signup.html'">Login</button>
+                </div>
+
+                <!-- Logged IN State -->
+                <div class="user-profile hidden" id="loggedInView">
+                    <a href="profile.html" style="display:flex; align-items:center; gap:6px; color:inherit; text-decoration:none;">
+                        <i class="fa-solid fa-circle-user user-icon"></i>
+                        <span id="navUsername">User</span>
+                    </a>
+                    <button class="logout-btn" onclick="logout()" title="Logout">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </button>
+                </div>
+            </nav>
+
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Profile Content -->
+    <main class="profile-section">
+        <div class="container profile-grid">
+
+            <!-- Left Sidebar -->
+            <aside class="profile-card profile-sidebar">
+                <div class="profile-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <h2 id="displayUsername">User</h2>
+                <p class="email-text" id="displayEmail">user@example.com</p>
+                <div class="status-badge">
+                    <i class="fa-solid fa-circle-check"></i> Active Account
+                </div>
+
+                <div class="sidebar-actions">
+                    <a href="index.html" class="profile-btn profile-btn-outline">
+                        <i class="fa-solid fa-house"></i> Back to Home
+                    </a>
+                    <a href="./cart/cart.html" class="profile-btn profile-btn-primary">
+                        <i class="fa-solid fa-cart-shopping"></i> My Cart
+                    </a>
+                    <button class="profile-btn profile-btn-danger" onclick="logout()">
+                        <i class="fa-solid fa-right-from-bracket"></i> Logout
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Right Main Panel -->
+            <section class="profile-card">
+                <div class="stats-row">
+                    <div class="stat-box">
+                        <strong id="authMethod">Local</strong>
+                        <span>Login Type</span>
+                    </div>
+                    <div class="stat-box">
+                        <strong id="cartCount">0</strong>
+                        <span>Items in Cart</span>
+                    </div>
+                    <div class="stat-box">
+                        <strong>Active</strong>
+                        <span>Member Status</span>
+                    </div>
+                </div>
+
+                <h3>Account Details</h3>
+                <div class="form-grid">
+                    <div class="field-group">
+                        <label for="profileUsername">Username</label>
+                        <input type="text" id="profileUsername" placeholder="Enter your username">
+                    </div>
+
+                    <div class="field-group">
+                        <label for="profileEmail">Email Address</label>
+                        <input type="email" id="profileEmail" placeholder="Enter your email">
+                    </div>
+
+                    <div class="field-group full">
+                        <label for="profilePassword">New Password (optional)</label>
+                        <input type="password" id="profilePassword" placeholder="Leave blank to keep current password">
+                    </div>
+                </div>
+
+                <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-top:8px;">
+                    <button class="profile-btn profile-btn-primary" onclick="saveProfile()">
+                        <i class="fa-solid fa-floppy-disk"></i> Save Changes
+                    </button>
+                    <span class="save-msg hidden" id="saveMsg">Profile updated successfully!</span>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo" style="color: #ffffff;">
+                        <i class="fa-solid fa-layer-group"></i> ModernSite
+                    </a>
+                    <p>Delivering high-quality web designs and clean layouts for personal and corporate web applications.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Navigation</h4>
+                    <div class="footer-links">
+                        <a href="index.html">Home</a>
+                        <a href="about.html">About Us</a>
+                        <a href="services.html">Services</a>
+                        <a href="contact.html">Contact</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Services</h4>
+                    <div class="footer-links">
+                        <a href="#">Web Design</a>
+                        <a href="#">UI/UX Design</a>
+                        <a href="#">Frontend Development</a>
+                        <a href="#">SEO Optimization</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Legal</h4>
+                    <div class="footer-links">
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                        <a href="#">Cookie Settings</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 ModernSite. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        if (menuToggle) {
+            menuToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
+        }
+
+        // Load user profile from localStorage
+        function loadProfile() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            const loggedOutView = document.getElementById('loggedOutView');
+            const loggedInView = document.getElementById('loggedInView');
+
+            if (!isLoggedIn) {
+                window.location.href = 'signup.html';
+                return;
+            }
+
+            loggedOutView.classList.add('hidden');
+            loggedInView.classList.remove('hidden');
+
+            const username = localStorage.getItem('username') || 'User';
+            const email = localStorage.getItem('email') || 'Not provided';
+            const token = localStorage.getItem('token');
+
+            document.getElementById('navUsername').textContent = username;
+            document.getElementById('displayUsername').textContent = username;
+            document.getElementById('displayEmail').textContent = email;
+
+            document.getElementById('profileUsername').value = username;
+            document.getElementById('profileEmail').value = email === 'Not provided' ? '' : email;
+            document.getElementById('authMethod').textContent = token ? 'API' : 'Local';
+
+            // Cart count (if stored in localStorage as JSON array)
+            try {
+                const cart = JSON.parse(localStorage.getItem('cart')) || [];
+                document.getElementById('cartCount').textContent = Array.isArray(cart) ? cart.length : 0;
+            } catch {
+                document.getElementById('cartCount').textContent = 0;
+            }
+        }
+
+        // Save updated profile info
+        function saveProfile() {
+            const newUsername = document.getElementById('profileUsername').value.trim();
+            const newEmail = document.getElementById('profileEmail').value.trim();
+            const newPassword = document.getElementById('profilePassword').value;
+
+            if (!newUsername) {
+                alert('Username cannot be empty!');
+                return;
+            }
+
+            localStorage.setItem('username', newUsername);
+            if (newEmail) localStorage.setItem('email', newEmail);
+            if (newPassword) localStorage.setItem('password', newPassword);
+
+            document.getElementById('navUsername').textContent = newUsername;
+            document.getElementById('displayUsername').textContent = newUsername;
+            document.getElementById('displayEmail').textContent = newEmail || 'Not provided';
+            document.getElementById('profilePassword').value = '';
+
+            const saveMsg = document.getElementById('saveMsg');
+            saveMsg.classList.remove('hidden');
+            setTimeout(() => saveMsg.classList.add('hidden'), 3000);
+        }
+
+        // Logout user
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('token');
+            window.location.href = 'signup.html';
+        }
+
+        loadProfile();
+    </script>
+</body>
+
+</html>
