@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart & Checkout - ModernSite</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        .checkout-section {
+            padding: 40px 0 70px;
+            min-height: 75vh;
+        }
+
+        /* 3-Step Bar */
+        .steps-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .step-pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 18px;
+            border-radius: 99px;
+            background: #e5e7eb;
+            color: #4b5563;
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.3s ease;
+        }
+
+        .step-pill.active {
+            background: #2563eb;
+            color: #ffffff;
+        }
+
+        .step-pill.done {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .step-line {
+            width: 40px;
+            height: 2px;
+            background: #d1d5db;
+        }
+
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 28px;
+        }
+
+        @media (max-width: 768px) {
+            .checkout-layout {
+                grid-template-columns: 1fr;
+            }
+            .step-line {
+                width: 20px;
+            }
+            .step-pill {
+                padding: 6px 12px;
+                font-size: 12px;
+            }
+        }
+
+        .panel-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+        }
+
+        .cart-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .cart-table th,
+        .cart-table td {
+            padding: 12px 8px;
+            border-bottom: 1px solid #e5e7eb;
+            text-align: left;
+        }
+
+        .prod-cell {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .prod-cell img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .qty-btn {
+            width: 26px;
+            height: 26px;
+            border: 1px solid #d1d5db;
+            background: #f9fafb;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .del-btn {
+            background: none;
+            border: none;
+            color: #ef4444;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .form-field {
+            margin-bottom: 15px;
+        }
+
+        .form-field label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .form-field input,
+        .form-field textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .form-field input:focus,
+        .form-field textarea:focus {
+            border-color: #2563eb;
+        }
+
+        .payment-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 14px;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .payment-option.active {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+
+        .payment-option input {
+            margin-top: 3px;
+            accent-color: #2563eb;
+        }
+
+        .primary-action-btn {
+            width: 100%;
+            margin-top: 18px;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .primary-action-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .back-action-btn {
+            width: 100%;
+            margin-top: 10px;
+            padding: 10px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #4b5563;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .back-action-btn:hover {
+            background: #f3f4f6;
+        }
+
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 12px;
+            color: #4b5563;
+        }
+
+        .summary-grand {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #e5e7eb;
+            font-size: 18px;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        /* Navbar Auth Styles */
+        .auth-buttons {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .auth-buttons button {
+            font-size: 16px;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            border: 1px solid #2563eb;
+            background-color: #2563eb;
+            color: #ffffff;
+        }
+
+        .auth-buttons .btn-signup {
+            background-color: transparent;
+            color: #2563eb;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+
+        .user-icon {
+            font-size: 22px;
+            color: #2563eb;
+        }
+
+        .logout-btn {
+            background: none;
+            border: none;
+            color: #ef4444;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container navbar">
+            <a href="../index.html" class="logo">
+                <i class="fa-solid fa-layer-group"></i> ModernSite
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../services.html">Services</a>
+                <a href="../contact.html">Contact</a>
+                <a href="cart.html" class="active">Cart</a>
+
+                <div class="auth-buttons" id="loggedOutView">
+                    <button class="btn-signup" onclick="window.location.href='../signup.html'">Sign Up</button>
+                    <button onclick="window.location.href='../signup.html'">Login</button>
+                </div>
+
+                <div class="user-profile hidden" id="loggedInView">
+                    <i class="fa-solid fa-circle-user user-icon"></i>
+                    <span id="navUsername">User</span>
+                    <button class="logout-btn" onclick="logout()" title="Logout">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </button>
+                </div>
+            </nav>
+
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="checkout-section">
+            <div class="container">
+
+                <!-- 3-Step Progress Bar -->
+                <div class="steps-bar">
+                    <div class="step-pill active" id="pill-1">1. Cart</div>
+                    <div class="step-line"></div>
+                    <div class="step-pill" id="pill-2">2. Address</div>
+                    <div class="step-line"></div>
+                    <div class="step-pill" id="pill-3">3. Payment</div>
+                </div>
+
+                <div class="checkout-layout">
+                    <!-- Main Step Form Box -->
+                    <div class="panel-card">
+
+                        <!-- STEP 1: CART REVIEW -->
+                        <div id="step-1">
+                            <h2>Shopping Cart</h2>
+                            <table class="cart-table">
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th>Price</th>
+                                        <th>Qty</th>
+                                        <th>Subtotal</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="cartBody"></tbody>
+                            </table>
+
+                            <div id="emptyState" class="hidden" style="text-align:center; padding:30px;">
+                                <i class="fa-solid fa-cart-flatbed" style="font-size:40px; color:#9ca3af;"></i>
+                                <p style="color:#6b7280; margin-top:10px;">Cart is empty!</p>
+                                <a href="../index.html#services" class="btn btn-primary" style="margin-top:10px; display:inline-block;">Browse Items</a>
+                            </div>
+
+                            <button class="primary-action-btn" id="proceedBtn" onclick="goToStep(2)">
+                                Proceed to Checkout <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+
+                        <!-- STEP 2: ADDRESS FORM -->
+                        <div id="step-2" class="hidden">
+                            <h2>Shipping Address</h2>
+                            <form id="addressForm" style="margin-top:15px;" onsubmit="saveAddressAndNext(event)">
+                                <div class="form-group form-field">
+                                    <label for="nameInput">Full Name</label>
+                                    <input type="text" id="nameInput" placeholder="Name enter karein" required>
+                                </div>
+                                <div class="form-group form-field">
+                                    <label for="phoneInput">Phone / WhatsApp Number</label>
+                                    <input type="tel" id="phoneInput" placeholder="03001234567" required>
+                                </div>
+                                <div class="form-group form-field">
+                                    <label for="addressInput">Delivery Address</label>
+                                    <textarea id="addressInput" rows="3" placeholder="Ghar/Shop address..." required></textarea>
+                                </div>
+                                <div class="form-group form-field">
+                                    <label for="cityInput">City</label>
+                                    <input type="text" id="cityInput" value="Karachi" required>
+                                </div>
+
+                                <button type="submit" class="primary-action-btn">
+                                    Proceed to Payment <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                                <button type="button" class="back-action-btn" onclick="goToStep(1)">
+                                    Back to Cart
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- STEP 3: PAYMENT METHOD -->
+                        <div id="step-3" class="hidden">
+                            <h2>Select Payment Option</h2>
+                            <div class="payment-list">
+                                <label class="payment-option active">
+                                    <input type="radio" name="paymentType" value="Cash on Delivery (COD)" checked>
+                                    <div>
+                                        <strong>Cash on Delivery (COD)</strong>
+                                        <p style="font-size:13px; color:#6b7280; margin:0;">Delivery par cash ada karein.</p>
+                                    </div>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="paymentType" value="JazzCash / EasyPaisa">
+                                    <div>
+                                        <strong>JazzCash / EasyPaisa</strong>
+                                        <p style="font-size:13px; color:#6b7280; margin:0;">Mobile wallet transfer.</p>
+                                    </div>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="paymentType" value="Bank Transfer">
+                                    <div>
+                                        <strong>Bank Transfer</strong>
+                                        <p style="font-size:13px; color:#6b7280; margin:0;">Direct bank transfer.</p>
+                                    </div>
+                                </label>
+                            </div>
+
+                            <button type="button" class="primary-action-btn" style="background-color:#16a34a;" onclick="finishOrderWhatsApp()">
+                                <i class="fa-brands fa-whatsapp" style="font-size:18px;"></i> Place Order via WhatsApp
+                            </button>
+                            <button type="button" class="back-action-btn" onclick="goToStep(2)">
+                                Back to Address
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <!-- Right Summary Sidebar -->
+                    <div class="panel-card" style="height:fit-content;">
+                        <h3>Order Summary</h3>
+                        <div class="summary-line">
+                            <span>Subtotal</span>
+                            <span id="subtotalText">RS. 0</span>
+                        </div>
+                        <div class="summary-line">
+                            <span>Delivery Charges</span>
+                            <span>RS. 250</span>
+                        </div>
+                        <div class="summary-grand">
+                            <span>Total</span>
+                            <span id="grandTotalText">RS. 0</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div style="text-align:center; color:#9ca3af; padding:20px 0;">
+                <p>&copy; 2026 ModernSite. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const DELIVERY = 250;
+        const WHATSAPP_NUM = "923112209474"; // Apna WhatsApp Number Yahan Likhein
+
+        // Mobile Nav & Auth State
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        menuToggle.addEventListener('click', () => navLinks.classList.toggle('active'));
+
+        function checkAuthState() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            const username = localStorage.getItem('username') || 'User';
+            document.getElementById('loggedOutView').classList.toggle('hidden', isLoggedIn);
+            document.getElementById('loggedInView').classList.toggle('hidden', !isLoggedIn);
+            document.getElementById('navUsername').innerText = username;
+        }
+
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            checkAuthState();
+        }
+
+        // Cart Data Helpers
+        function getCart() { return JSON.parse(localStorage.getItem('cart')) || []; }
+        function saveCart(cart) { localStorage.setItem('cart', JSON.stringify(cart)); renderCart(); }
+
+        function renderCart() {
+            const cart = getCart();
+            const body = document.getElementById('cartBody');
+            const emptyState = document.getElementById('emptyState');
+            const proceedBtn = document.getElementById('proceedBtn');
+
+            body.innerHTML = '';
+            if (cart.length === 0) {
+                emptyState.classList.remove('hidden');
+                proceedBtn.classList.add('hidden');
+                document.getElementById('subtotalText').innerText = 'RS. 0';
+                document.getElementById('grandTotalText').innerText = 'RS. 0';
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            proceedBtn.classList.remove('hidden');
+
+            let subtotal = 0;
+            cart.forEach((item, index) => {
+                const total = item.price * item.quantity;
+                subtotal += total;
+
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>
+                        <div class="prod-cell">
+                            <img src="${item.image}" alt="${item.name}">
+                            <span>${item.name}</span>
+                        </div>
+                    </td>
+                    <td>RS. ${item.price.toLocaleString()}</td>
+                    <td>
+                        <button class="qty-btn" onclick="updateQty(${index}, -1)">-</button>
+                        <span style="margin:0 6px;">${item.quantity}</span>
+                        <button class="qty-btn" onclick="updateQty(${index}, 1)">+</button>
+                    </td>
+                    <td>RS. ${total.toLocaleString()}</td>
+                    <td><button class="del-btn" onclick="deleteItem(${index})"><i class="fa-solid fa-trash"></i></button></td>
+                `;
+                body.appendChild(row);
+            });
+
+            document.getElementById('subtotalText').innerText = `RS. ${subtotal.toLocaleString()}`;
+            document.getElementById('grandTotalText').innerText = `RS. ${(subtotal + DELIVERY).toLocaleString()}`;
+        }
+
+        function updateQty(index, change) {
+            let cart = getCart();
+            cart[index].quantity += change;
+            if (cart[index].quantity <= 0) cart.splice(index, 1);
+            saveCart(cart);
+        }
+
+        function deleteItem(index) {
+            let cart = getCart();
+            cart.splice(index, 1);
+            saveCart(cart);
+        }
+
+        // Single Page Step Switcher
+        function goToStep(step) {
+            document.getElementById('step-1').classList.add('hidden');
+            document.getElementById('step-2').classList.add('hidden');
+            document.getElementById('step-3').classList.add('hidden');
+
+            document.getElementById(`step-${step}`).classList.remove('hidden');
+
+            [1, 2, 3].forEach(n => {
+                const pill = document.getElementById(`pill-${n}`);
+                pill.classList.remove('active', 'done');
+                if (n < step) pill.classList.add('done');
+                if (n === step) pill.classList.add('active');
+            });
+        }
+
+        function saveAddressAndNext(e) {
+            e.preventDefault();
+            goToStep(3);
+        }
+
+        // Radio Card Selection Active State
+        document.querySelectorAll('.payment-option').forEach(opt => {
+            opt.addEventListener('click', () => {
+                document.querySelectorAll('.payment-option').forEach(o => o.classList.remove('active'));
+                opt.classList.add('active');
+                opt.querySelector('input[type="radio"]').checked = true;
+            });
+        });
+
+        // WhatsApp Final Checkout
+        function finishOrderWhatsApp() {
+            const cart = getCart();
+            const name = document.getElementById('nameInput').value.trim();
+            const phone = document.getElementById('phoneInput').value.trim();
+            const addr = document.getElementById('addressInput').value.trim();
+            const city = document.getElementById('cityInput').value.trim();
+            const payMethod = document.querySelector('input[name="paymentType"]:checked').value;
+
+            let msg = `*NEW WEBSITE ORDER*\n\n`;
+            msg += `*Customer Details:*\nName: ${name}\nPhone: ${phone}\nAddress: ${addr}, ${city}\n\n`;
+            msg += `*Cart Items:*\n`;
+
+            let subtotal = 0;
+            cart.forEach((item, i) => {
+                const total = item.price * item.quantity;
+                subtotal += total;
+                msg += `${i + 1}. ${item.name} x ${item.quantity} = RS. ${total.toLocaleString()}\n`;
+            });
+
+            msg += `\n*Subtotal:* RS. ${subtotal.toLocaleString()}`;
+            msg += `\n*Delivery Charges:* RS. ${DELIVERY}`;
+            msg += `\n*Grand Total:* RS. ${(subtotal + DELIVERY).toLocaleString()}`;
+            msg += `\n\n*Payment Method:* ${payMethod}`;
+
+            const link = `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(msg)}`;
+            
+            localStorage.removeItem('cart');
+            renderCart();
+            goToStep(1);
+            window.open(link, '_blank');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            checkAuthState();
+            renderCart();
+        });
+    </script>
+</body>
+
+</html>

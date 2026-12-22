@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Auth System</title>
+</head>
+<style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+}
+
+.auth-wrapper {
+    width: 100%;
+    max-width: 400px;
+}
+
+.card {
+    background: #1e293b;
+    padding: 32px 28px;
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    border: 1px solid #334155;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card h2 {
+    text-align: center;
+    margin-bottom: 24px;
+    color: #38bdf8;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: #cbd5e1;
+}
+
+input {
+    background: #0f172a;
+    border: 1px solid #475569;
+    padding: 12px 14px;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 14px;
+    margin-bottom: 16px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input::placeholder {
+    color: #64748b;
+}
+
+input:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+}
+
+button {
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 6px;
+    transition: background 0.2s ease, transform 0.1s ease;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+button:active {
+    transform: scale(0.99);
+}
+
+.toggle-text {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: #94a3b8;
+}
+
+.toggle-text a {
+    color: #38bdf8;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.toggle-text a:hover {
+    text-decoration: underline;
+}
+
+.hidden {
+    display: none;
+}
+</style>
+<body>
+
+    <div class="auth-wrapper">
+        <!-- Sign Up Container -->
+        <div class="card signup-container" id="signupCard">
+            <h2>Sign Up</h2>
+            <div class="form-group">
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" placeholder="Enter Username" required>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" placeholder="Enter Email" required>
+
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" placeholder="Enter Password" required>
+
+                <button type="submit" onclick="signup()">Sign Up</button>
+            </div>
+            <p class="toggle-text">Already have an account? <a href="#" onclick="toggleAuth('signin')">Sign In</a></p>
+        </div>
+
+        <!-- Sign In Container -->
+        <div class="card signin-container hidden" id="signinCard">
+            <h2>Sign In</h2>
+            <div class="form-group">
+                <label for="signin-email">Email:</label>
+                <input type="email" id="signin-email" name="email" placeholder="Enter Email" required>
+
+                <label for="signin-password">Password:</label>
+                <input type="password" id="signin-password" name="password" placeholder="Enter Password" required>
+
+                <button type="submit" onclick="signin()">Sign In</button>
+            </div>
+            <p class="toggle-text">Don't have an account? <a href="#" onclick="toggleAuth('signup')">Sign Up</a></p>
+        </div>
+    </div>
+
+    <script>
+        function signup() {
+            let username = document.getElementById('username').value;
+            let email = document.getElementById('email').value;
+            let password = document.getElementById('password').value;
+
+            if (!username || !email || !password) {
+                alert('Please fill all fields!');
+                return;
+            }
+
+            localStorage.setItem('username', username);
+            localStorage.setItem('email', email);
+            localStorage.setItem('password', password);
+
+            alert('Sign Up Successful! Switching to Login...');
+            toggleAuth('signin');
+        }
+
+        function signin() {
+            let storedemail = localStorage.getItem('email');
+            let storedpassword = localStorage.getItem('password');
+
+            let email = document.getElementById('signin-email').value;
+            let password = document.getElementById('signin-password').value;
+
+            if (email === storedemail && password === storedpassword && email !== null && email !== "") {
+                // Set logged-in state
+                localStorage.setItem('isLoggedIn', 'true');
+                
+                alert('Login Successful! Redirecting to Homepage...');
+                // Redirect to index.html
+                window.location.href = "index.html";
+            } else {
+                alert('Login Unsuccessful! Invalid email or password.');
+            }
+        }
+
+        function toggleAuth(view) {
+            let signupCard = document.getElementById('signupCard');
+            let signinCard = document.getElementById('signinCard');
+
+            if (view === 'signin') {
+                signupCard.classList.add('hidden');
+                signinCard.classList.remove('hidden');
+            } else {
+                signinCard.classList.add('hidden');
+                signupCard.classList.remove('hidden');
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+</head>
+<body>
+    
+     <!-- Header / Navbar -->
+    <header class="header">
+        <div class="container navbar">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-layer-group"></i> ModernSite
+            </a>
+            
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="contact.html" class="active">Contact</a>
+              
+            </nav>
+
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Contact Hero Section -->
+        <section class="hero" id="contact-hero">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <h1>Get in <span>Touch</span></h1>
+                    <p>Have a question, project idea, or product inquiry? Send a message and we will get back to you soon.</p>
+                    <div class="hero-actions">
+                        <a href="#contact-form-section" class="btn btn-primary">Send a Message <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="index.html" class="btn btn-outline">Back to Home</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://placehold.co/600x400/2563eb/ffffff?text=Contact+Us" alt="Contact Banner" onerror="this.src='https://via.placeholder.com/600x400';">
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Form & Info Section -->
+        <section class="features" id="contact-form-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Contact Details &amp; Form</h2>
+                    <p>Reach out directly or fill out the form below.</p>
+                </div>
+
+                <div class="features-grid">
+                    <!-- Contact Form Card -->
+                    <div class="feature-card" style="text-align: left;">
+                        <h2>Send Message</h2>
+                        <form id="contactForm" style="display: flex; flex-direction: column; gap: 12px; margin-top: 12px;">
+                            <div>
+                                <label for="name"><strong>Your Name</strong></label><br>
+                                <input type="text" id="name" name="name" placeholder="Enter your name" required style="width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box;">
+                            </div>
+
+                            <div>
+                                <label for="email"><strong>Email Address</strong></label><br>
+                                <input type="email" id="email" name="email" placeholder="you@example.com" required style="width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box;">
+                            </div>
+
+                            <div>
+                                <label for="subject"><strong>Subject</strong></label><br>
+                                <input type="text" id="subject" name="subject" placeholder="Project or product inquiry" style="width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box;">
+                            </div>
+
+                            <div>
+                                <label for="message"><strong>Message</strong></label><br>
+                                <textarea id="message" name="message" rows="4" placeholder="Write your message here..." required style="width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box;"></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary" style="margin-top: 6px;">
+                                <i class="fa-solid fa-paper-plane"></i> Submit Message
+                            </button>
+                        </form>
+                        <p id="formStatus" style="margin-top: 12px; font-weight: 500;"></p>
+                    </div>
+
+                    <!-- Direct Contact Info Card -->
+                    <div class="feature-card" style="text-align: left;">
+                        <h2>Direct Contact</h2>
+                        <p><strong>Location:</strong> Karachi, Pakistan</p>
+                        <p><strong>Email:</strong> hello@modernsite.example</p>
+                        <p><strong>Response Time:</strong> Within 24 hours on working days</p>
+                        <div style="margin-top: 16px;">
+                            <a href="about.html" class="btn btn-outline">About Us</a>
+                            <a href="services.html" class="btn btn-outline">Our Services</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Brand Column -->
+                <div class="footer-brand">
+                    <a href="#" class="logo" style="color: #ffffff;">
+                        <i class="fa-solid fa-layer-group"></i> ModernSite
+                    </a>
+                    <p>Delivering high-quality web designs and clean layouts for personal and corporate web applications.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="footer-column">
+                    <h4>Navigation</h4>
+                    <div class="footer-links">
+                        <a href="#">Home</a>
+                        <a href="#about">About Us</a>
+                        <a href="#services">Services</a>
+                        <a href="#contact">Contact</a>
+                    </div>
+                </div>
+
+                <!-- Services Links -->
+                <div class="footer-column">
+                    <h4>Services</h4>
+                    <div class="footer-links">
+                        <a href="#">Web Design</a>
+                        <a href="#">UI/UX Design</a>
+                        <a href="#">Frontend Development</a>
+                        <a href="#">SEO Optimization</a>
+                    </div>
+                </div>
+
+                <!-- Legal Links -->
+                <div class="footer-column">
+                    <h4>Legal</h4>
+                    <div class="footer-links">
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                        <a href="#">Cookie Settings</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 ModernSite. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const contactForm = document.getElementById('contactForm');
+        const formStatus = document.getElementById('formStatus');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            formStatus.textContent = `Shukriya ${name}! Aapka message receive ho gaya hai.`;
+            contactForm.reset();
+        });
+    </script>
+</body>
+</html>

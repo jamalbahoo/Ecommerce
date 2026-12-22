@@ -1,19 +1,83 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Modern Responsive Layout</title>
     <!-- Google Fonts -->
-     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
+    <style>
+        /* Auth Container & Buttons Styling */
+        .auth-buttons {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
 
+        .auth-buttons button {
+            font-size: 16px;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            border: 1px solid #2563eb;
+            background-color: #2563eb;
+            color: #ffffff;
+            transition: 0.2s ease;
+        }
+
+        .auth-buttons button:hover {
+            background-color: #1d4ed8;
+        }
+
+        .auth-buttons .btn-signup {
+            background-color: transparent;
+            color: #2563eb;
+        }
+
+        .auth-buttons .btn-signup:hover {
+            background-color: #2563eb;
+            color: #ffffff;
+        }
+
+        /* User Profile Badge */
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+
+        .user-icon {
+            font-size: 22px;
+            color: #2563eb;
+        }
+
+        .logout-btn {
+            background: none;
+            border: none;
+            color: #ef4444;
+            cursor: pointer;
+            font-size: 16px;
+            margin-left: 5px;
+        }
+
+        .logout-btn:hover {
+            text-decoration: underline;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
 </head>
+
 <body>
 
     <!-- Header / Navbar -->
@@ -22,12 +86,28 @@
             <a href="#" class="logo">
                 <i class="fa-solid fa-layer-group"></i> ModernSite
             </a>
-            
+
             <nav class="nav-links" id="navLinks">
                 <a href="#" class="active">Home</a>
-                <a href="#about">About</a>
-                <a href="#services">Services</a>
-                <a href="#contact">Contact</a>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="contact.html">Contact</a>
+                <a href="./cart/cart.html">Cart</a>
+
+                <!-- Logged OUT State (Buttons) -->
+                <div class="auth-buttons" id="loggedOutView">
+                    <button class="btn-signup" onclick="window.location.href='signup.html'">Sign Up</button>
+                    <button onclick="window.location.href='signup.html'">Login</button>
+                </div>
+
+                <!-- Logged IN State (User Icon & Name) -->
+                <div class="user-profile hidden" id="loggedInView">
+                    <i class="fa-solid fa-circle-user user-icon"></i>
+                    <span id="navUsername">User</span>
+                    <button class="logout-btn" onclick="logout()" title="Logout">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </button>
+                </div>
             </nav>
 
             <div class="menu-toggle" id="menuToggle">
@@ -43,14 +123,17 @@
             <div class="container hero-grid">
                 <div class="hero-content">
                     <h1>Build Beautiful Digital <span>Experiences</span></h1>
-                    <p>Creating clean, responsive, and intuitive website layouts tailored for performance and modern web design standards.</p>
+                    <p>Creating clean, responsive, and intuitive website layouts tailored for performance and modern web
+                        design standards.</p>
                     <div class="hero-actions">
-                        <a href="#services" class="btn btn-primary">Get Started <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="#services" class="btn btn-primary">Get Started <i
+                                class="fa-solid fa-arrow-right"></i></a>
                         <a href="#about" class="btn btn-outline">Learn More</a>
                     </div>
                 </div>
                 <div class="hero-image">
-                    <img src="https://placehold.co/600x400/2563eb/ffffff?text=Modern+Web+Design" alt="Hero Placeholder Banner" onerror="this.src='https://via.placeholder.com/600x400';">
+                    <img src="https://placehold.co/600x400/2563eb/ffffff?text=Modern+Web+Design"
+                        alt="Hero Placeholder Banner" onerror="this.src='https://via.placeholder.com/600x400';">
                 </div>
             </div>
         </section>
@@ -65,48 +148,59 @@
 
                 <div class="features-grid">
                     <!-- Feature 1 -->
-                    <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="fa-solid fa-mobile-screen"></i>
-                        </div>
-                        <h3>Fully Responsive</h3>
-                        <p>Adapts fluidly across all screen sizes including smartphones, tablets, and high-res desktop monitors.</p>
+                    <div class="feature-card" id="product-1">
+                        <img src="https://tse2.mm.bing.net/th/id/OIP.a-YDWw7IcFGxYeuz_1wUrgHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
+                            alt="">
+                        <h2>Nike Shoes</h2>
+                        <p>Shoes Nike Details With Great Sole and comfortable finting </p>
+                        <p>RS. 20,000</p>
                     </div>
 
                     <!-- Feature 2 -->
-                    <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="fa-solid fa-bolt"></i>
-                        </div>
-                        <h3>Fast Performance</h3>
-                        <p>Lightweight structure ensuring quick load times and smooth rendering across web browsers.</p>
+                    <div class="feature-card" id="product-2">
+                        <img src="https://tse2.mm.bing.net/th/id/OIP.a-YDWw7IcFGxYeuz_1wUrgHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
+                            alt="">
+                        <h2> Adidas Shoes</h2>
+                        <p>Shoes Nike Details With Great Sole and comfortable finting </p>
+                        <p>RS. 30,000</p>
                     </div>
 
                     <!-- Feature 3 -->
-                    <div class="feature-card">
-                        <div class="feature-icon">
-                            <i class="fa-solid fa-code"></i>
-                        </div>
-                        <h3>Clean Code</h3>
-                        <p>Built using standard HTML5 markup and modern CSS flexbox and grid layouts for easy customization.</p>
+                    <div class="feature-card" id="product-3">
+                        <img src="https://tse2.mm.bing.net/th/id/OIP.a-YDWw7IcFGxYeuz_1wUrgHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
+                            alt="">
+                        <h2>Airosoft Shoes</h2>
+                        <p>Shoes Nike Details With Great Sole and comfortable finting </p>
+                        <p>RS. 50,000</p>
+                    </div>
+
+                    <div class="feature-card" id="product-4">
+                        <img src="https://tse2.mm.bing.net/th/id/OIP.a-YDWw7IcFGxYeuz_1wUrgHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
+                            alt="">
+                        <h2>Airosoft Shoes</h2>
+                        <p>Shoes Nike Details With Great Sole and comfortable finting </p>
+                        <p>RS. 50,000</p>
+                    </div>
+
+                    <div class="feature-card" id="product-5">
+                        <img src="https://tse2.mm.bing.net/th/id/OIP.a-YDWw7IcFGxYeuz_1wUrgHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
+                            alt="">
+                        <h2>Airosoft Shoes</h2>
+                        <p>Shoes Nike Details With Great Sole and comfortable finting </p>
+                        <p>RS. 40,000</p>
+                    </div>
+
+                    <div class="feature-card" id="product-6">
+                        <img src="https://tse2.mm.bing.net/th/id/OIP.a-YDWw7IcFGxYeuz_1wUrgHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
+                            alt="">
+                        <h2>Airosoft Shoes</h2>
+                        <p>Shoes Nike Details With Great Sole and comfortable finting </p>
+                        <p>RS. 60,000</p>
                     </div>
                 </div>
             </div>
         </section>
-        <section class="about" id="about">
-            <div class="feature-card" style="display: flex;">
-                <div class="left">
-                    <div class="about-image">
-                    <img src="https://placehold.co/600x400/2563eb/ffffff?text=Modern+Web+Design" alt="Hero Placeholder Banner" onerror="this.src='https://via.placeholder.com/600x400';">
-                </div>
-                </div>
-                <div class="right" style="text-align: center; width: ;">
-                    <h1>ABOUT</h1><br>
-                    <h2>Full Stack Web Developer</h2>
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quam exercitationem aut totam enim nisi. Dolore eius, eligendi deleniti quis veniam explicabo unde sit laboriosam enim ipsa rerum nam cum corporis culpa iste? Reprehenderit assumenda provident eligendi similique iure perferendis? Vero voluptates ratione tempora perspiciatis illum iste odit placeat sunt aliquam eum eaque facere corrupti illo amet, quibusdam autem magnam possimus natus hic fugiat exercitationem debitis maxime quidem? Aspernatur, beatae totam ipsam eum ex eligendi neque explicabo eos illum placeat, sint odit? Consequuntur nihil eligendi ea expedita error, excepturi fugiat quas earum nam accusamus itaque optio sit explicabo repudiandae libero asperiores!</p>
-                </div>
-            </div>
-        </section>
+
     </main>
 
     <!-- Footer -->
@@ -118,7 +212,8 @@
                     <a href="#" class="logo" style="color: #ffffff;">
                         <i class="fa-solid fa-layer-group"></i> ModernSite
                     </a>
-                    <p>Delivering high-quality web designs and clean layouts for personal and corporate web applications.</p>
+                    <p>Delivering high-quality web designs and clean layouts for personal and corporate web
+                        applications.</p>
                     <div class="social-links">
                         <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
                         <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
@@ -173,11 +268,9 @@
 
         menuToggle.addEventListener('click', () => {
             navLinks.classList.toggle('active');
-            
-            
-            // Toggle icon between bars and times (close)
+
             const icon = menuToggle.querySelector('i');
-            if(navLinks.classList.contains('active')) {
+            if (navLinks.classList.contains('active')) {
                 icon.classList.remove('fa-bars');
                 icon.classList.add('fa-xmark');
             } else {
@@ -186,5 +279,53 @@
             }
         });
     </script>
+
+    <!-- Login Check & Auth Toggle Script -->
+    <script>
+        function checkAuthState() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            const username = localStorage.getItem('username') || 'User';
+
+            const loggedOutView = document.getElementById('loggedOutView');
+            const loggedInView = document.getElementById('loggedInView');
+            const navUsername = document.getElementById('navUsername');
+
+            if (isLoggedIn) {
+                loggedOutView.classList.add('hidden');
+                loggedInView.classList.remove('hidden');
+                navUsername.innerText = username;
+            } else {
+                loggedInView.classList.add('hidden');
+                loggedOutView.classList.remove('hidden');
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            checkAuthState(); // State refresh
+            alert('Logged Out Successfully');
+        }
+
+        // Page load hone par check function run karein
+        window.addEventListener('DOMContentLoaded', checkAuthState);
+    </script>
+
+    <script>
+        let product1 = document.getElementById("product-1")
+        let product2 = document.getElementById("product-2")
+        let product3 = document.getElementById("product-3")
+        let product4 = document.getElementById("product-4")
+        let product5 = document.getElementById("product-5")
+        let product6 = document.getElementById("product-6")
+
+        product1.addEventListener('click', () => { window.location.href = "./cart/p1-detail.html" })
+        product2.addEventListener('click', () => { window.location.href = "./cart/p2-detail.html" })
+        product3.addEventListener('click', () => { window.location.href = "./cart/p3h-detail.html" })
+        product4.addEventListener('click', () => { window.location.href = "./cart/p4h-detail.html" })
+        product5.addEventListener('click', () => { window.location.href = "./cart/p5h-detail.html" })
+        product6.addEventListener('click', () => { window.location.href = "./cart/p6h-detail.html" })
+    </script>
+    <script src="./app.js"></script>
 </body>
+
 </html>
