@@ -133,76 +133,19 @@
             border-bottom: 1px solid #e2e8f0;
         }
 
-        .form-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-        }
-
-        .field-group {
-            display: flex;
-            flex-direction: column;
-            margin-bottom: 16px;
-        }
-
-        .field-group.full {
-            grid-column: 1 / -1;
-        }
-
-        .field-group label {
-            font-size: 14px;
-            font-weight: 500;
-            color: #334155;
-            margin-bottom: 6px;
-        }
-
-        .field-group input {
-            padding: 11px 14px;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            font-size: 14px;
-            font-family: inherit;
-            outline: none;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .field-group input:focus {
-            border-color: #2563eb;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
-        }
-
-        .stats-row {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-            margin-bottom: 24px;
-        }
-
-        .stat-box {
+        .detail-item {
+            padding: 14px 16px;
             background: #f8fafc;
             border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            padding: 16px;
-            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 14px;
+            font-size: 15px;
+            color: #1e293b;
         }
 
-        .stat-box strong {
-            display: block;
-            font-size: 22px;
-            color: #2563eb;
-            margin-bottom: 4px;
-        }
-
-        .stat-box span {
-            font-size: 13px;
-            color: #64748b;
-        }
-
-        .save-msg {
-            font-size: 14px;
-            color: #16a34a;
-            margin-left: 12px;
-            font-weight: 500;
+        .detail-item strong {
+            color: #334155;
+            margin-right: 6px;
         }
 
         .hidden {
@@ -211,11 +154,6 @@
 
         @media (max-width: 768px) {
             .profile-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .form-grid,
-            .stats-row {
                 grid-template-columns: 1fr;
             }
         }
@@ -271,8 +209,8 @@
                 <div class="profile-avatar">
                     <i class="fa-solid fa-user"></i>
                 </div>
-                <h2 id="displayUsername">User</h2>
-                <p class="email-text" id="displayEmail">user@example.com</p>
+                <h2 id="username">User</h2>
+                <p class="email-text" id="email">user@example.com</p>
                 <div class="status-badge">
                     <i class="fa-solid fa-circle-check"></i> Active Account
                 </div>
@@ -292,45 +230,17 @@
 
             <!-- Right Main Panel -->
             <section class="profile-card">
-                <div class="stats-row">
-                    <div class="stat-box">
-                        <strong id="authMethod">Local</strong>
-                        <span>Login Type</span>
-                    </div>
-                    <div class="stat-box">
-                        <strong id="cartCount">0</strong>
-                        <span>Items in Cart</span>
-                    </div>
-                    <div class="stat-box">
-                        <strong>Active</strong>
-                        <span>Member Status</span>
-                    </div>
-                </div>
-
                 <h3>Account Details</h3>
-                <div class="form-grid">
-                    <div class="field-group">
-                        <label for="profileUsername">Username</label>
-                        <input type="text" id="profileUsername" placeholder="Enter your username">
-                    </div>
 
-                    <div class="field-group">
-                        <label for="profileEmail">Email Address</label>
-                        <input type="email" id="profileEmail" placeholder="Enter your email">
-                    </div>
+                <script>
+                    var username = document.getElementById('username') || 'User';
+                    var email = document.getElementById('email') || 'Not provided';
+                    var password = document.getElementById('password') || 'Not set';
 
-                    <div class="field-group full">
-                        <label for="profilePassword">New Password (optional)</label>
-                        <input type="password" id="profilePassword" placeholder="Leave blank to keep current password">
-                    </div>
-                </div>
-
-                <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-top:8px;">
-                    <button class="profile-btn profile-btn-primary" onclick="saveProfile()">
-                        <i class="fa-solid fa-floppy-disk"></i> Save Changes
-                    </button>
-                    <span class="save-msg hidden" id="saveMsg">Profile updated successfully!</span>
-                </div>
+                    document.write('<div class="detail-item"><strong>Username:</strong> ' + username + '</div>');
+                    document.write('<div class="detail-item"><strong>Email:</strong> ' + email + '</div>');
+                    document.write('<div class="detail-item"><strong>Password:</strong> ' + password + '</div>');
+                </script>
             </section>
 
         </div>
@@ -391,21 +301,21 @@
 
     <script>
         // Mobile menu toggle
-        const menuToggle = document.getElementById('menuToggle');
-        const navLinks = document.getElementById('navLinks');
+        var menuToggle = document.getElementById('menuToggle');
+        var navLinks = document.getElementById('navLinks');
         if (menuToggle) {
-            menuToggle.addEventListener('click', () => {
+            menuToggle.addEventListener('click', function () {
                 navLinks.classList.toggle('active');
             });
         }
 
-        // Load user profile from localStorage
+        // Check login and show name in navbar & sidebar
         function loadProfile() {
-            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
-            const loggedOutView = document.getElementById('loggedOutView');
-            const loggedInView = document.getElementById('loggedInView');
+            var isLoggedIn = localStorage.getItem('isLoggedIn');
+            var loggedOutView = document.getElementById('loggedOutView');
+            var loggedInView = document.getElementById('loggedInView');
 
-            if (!isLoggedIn) {
+            if (isLoggedIn !== 'true') {
                 window.location.href = 'signup.html';
                 return;
             }
@@ -413,50 +323,12 @@
             loggedOutView.classList.add('hidden');
             loggedInView.classList.remove('hidden');
 
-            const username = localStorage.getItem('username') || 'User';
-            const email = localStorage.getItem('email') || 'Not provided';
-            const token = localStorage.getItem('token');
+            var savedUsername = localStorage.getItem('username') || 'User';
+            var savedEmail = localStorage.getItem('email') || 'Not provided';
 
-            document.getElementById('navUsername').textContent = username;
-            document.getElementById('displayUsername').textContent = username;
-            document.getElementById('displayEmail').textContent = email;
-
-            document.getElementById('profileUsername').value = username;
-            document.getElementById('profileEmail').value = email === 'Not provided' ? '' : email;
-            document.getElementById('authMethod').textContent = token ? 'API' : 'Local';
-
-            // Cart count (if stored in localStorage as JSON array)
-            try {
-                const cart = JSON.parse(localStorage.getItem('cart')) || [];
-                document.getElementById('cartCount').textContent = Array.isArray(cart) ? cart.length : 0;
-            } catch {
-                document.getElementById('cartCount').textContent = 0;
-            }
-        }
-
-        // Save updated profile info
-        function saveProfile() {
-            const newUsername = document.getElementById('profileUsername').value.trim();
-            const newEmail = document.getElementById('profileEmail').value.trim();
-            const newPassword = document.getElementById('profilePassword').value;
-
-            if (!newUsername) {
-                alert('Username cannot be empty!');
-                return;
-            }
-
-            localStorage.setItem('username', newUsername);
-            if (newEmail) localStorage.setItem('email', newEmail);
-            if (newPassword) localStorage.setItem('password', newPassword);
-
-            document.getElementById('navUsername').textContent = newUsername;
-            document.getElementById('displayUsername').textContent = newUsername;
-            document.getElementById('displayEmail').textContent = newEmail || 'Not provided';
-            document.getElementById('profilePassword').value = '';
-
-            const saveMsg = document.getElementById('saveMsg');
-            saveMsg.classList.remove('hidden');
-            setTimeout(() => saveMsg.classList.add('hidden'), 3000);
+            document.getElementById('navUsername').textContent = savedUsername;
+            document.getElementById('username').textContent = savedUsername;
+            document.getElementById('email').textContent = savedEmail;
         }
 
         // Logout user
@@ -468,6 +340,67 @@
 
         loadProfile();
     </script>
+
+    <script>
+        let token = localStorage.getItem('token')
+        function decodeJwt(token) {
+            try {
+                // 1. Get the payload (the second part between the dots)
+                const base64Url = token.split('.')[1];
+
+                // 2. Convert Base64Url to standard Base64
+                const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+
+                // 3. Decode Base64 and handle UTF-8/Unicode characters safely
+                const jsonPayload = decodeURIComponent(
+                    window.atob(base64)
+                        .split('')
+                        .map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
+                        .join('')
+                );
+
+                return JSON.parse(jsonPayload);
+            } catch (error) {
+                console.error("Invalid JWT token:", error);
+                return null;
+            }
+        }
+
+        // Example usage in script.js:
+
+
+        if (token) {
+
+            const decodedData = decodeJwt(token);
+
+
+            // let image = document.getElementById("image")
+            // let id = document.getElementById("id")
+            // let head = document.getElementById("head")
+            // let title = document.getElementById("title")
+            // let gender = document.getElementById("gender")
+            // let iat = document.getElementById("iat")
+            // let exp = document.getElementById("exp")
+
+             username.innerText = decodedData.username
+            // image.src = decodedData.image
+            // id.innerText = decodedData.id
+            // head.innerText = decodedData.firstName
+            // title.innerText = decodedData.lastName
+             email.innerText = decodedData.email
+            // gender.innerText = decodedData.gender
+            // iat.innerText = decodedData.iat
+            // exp.innerText = decodedData.exp
+
+            console.log(decodedData);
+
+
+
+
+        }
+    </script>
+
+    <script src="app.js"></script>
 </body>
 
 </html>
